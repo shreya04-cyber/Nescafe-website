@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nescafé Iced Latte | Indulge in the Perfect Chill</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#C19A6B", // Sophisticated Gold/Coffee tone
+                        "background-light": "#FDFBF7", // Creamy beige
+                        "background-dark": "#120D0B", // Deep espresso
+                        espresso: "#3D2B1F",
+                        latte: "#E6D5C3",
+                    },
+                    fontFamily: {
+                        display: ["Playfair Display", "serif"],
+                        sans: ["Plus Jakarta Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.75rem",
+                        '2xl': '1.5rem',
+                        '3xl': '2rem',
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .dark .glass {
+            background: rgba(18, 13, 11, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at center, #FDFBF7 0%, #E6D5C3 100%);
+        }
+        .dark .hero-gradient {
+            background: radial-gradient(circle at center, #1E1512 0%, #120D0B 100%);
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating-product {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-background-light dark:bg-background-dark text-espresso dark:text-latte transition-colors duration-300">
+<nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-6xl z-50 glass rounded-full px-6 py-3 flex items-center justify-between shadow-lg">
+<div class="flex items-center gap-2">
+<span class="text-2xl font-display font-bold tracking-tight text-espresso dark:text-white uppercase">Nescafé</span>
+</div>
+<div class="hidden md:flex items-center gap-8 text-sm font-semibold uppercase tracking-widest">
+<a class="hover:text-primary transition-colors" href="#about">The Roast</a>
+<a class="hover:text-primary transition-colors" href="#flavors">Flavors</a>
+<a class="hover:text-primary transition-colors" href="#experience">Experience</a>
+</div>
+<button class="bg-espresso dark:bg-primary text-white dark:text-espresso px-6 py-2 rounded-full text-sm font-bold uppercase tracking-wider hover:scale-105 transition-transform">
+            Shop Now
+        </button>
+</nav>
+<section class="relative min-h-screen flex items-center pt-20 overflow-hidden hero-gradient">
+<div class="container mx-auto px-6 grid md:grid-cols-2 items-center gap-12 relative z-10">
+<div class="order-2 md:order-1 space-y-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 text-primary text-xs font-bold uppercase tracking-widest">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+                    Now Chilled
+                </div>
+<h1 class="text-6xl md:text-8xl font-display font-bold leading-tight">
+                    Indulge in the <br/><span class="italic text-primary">Perfect Chill.</span>
+</h1>
+<p class="text-lg md:text-xl text-espresso/70 dark:text-latte/70 max-w-lg leading-relaxed">
+                    Experience the smooth, velvety blend of high-quality espresso and creamy milk, chilled to perfection. Your daily escape, now served ice-cold.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary text-white px-10 py-5 rounded-full font-bold text-lg shadow-2xl shadow-primary/20 hover:bg-opacity-90 hover:-translate-y-1 transition-all">
+                        Shop Now
+                    </button>
+<button class="px-10 py-5 rounded-full font-bold text-lg border border-espresso/10 dark:border-latte/10 hover:bg-espresso hover:text-white dark:hover:bg-latte dark:hover:text-espresso transition-all">
+                        Explore Our Story
+                    </button>
+</div>
+</div>
+<div class="order-1 md:order-2 flex justify-center relative">
+<div class="absolute inset-0 bg-primary/10 blur-[120px] rounded-full scale-150"></div>
+<img alt="NESCAFÉ Iced Latte Can" class="floating-product w-full max-w-sm drop-shadow-[0_35px_35px_rgba(0,0,0,0.25)] relative z-10 rounded-[4rem]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAq_uLbd-cVGo0Xs586FqLSgc1OdlzZnmjsvEo0vsQPAeoDFEkLKzA4rlvniDmqfxfr9R4XkNgY-k8V5rvcnswLHtxpuQ-VT1kmH0QuDIYhiMEb9viNiBxd7JWGv1OCH7tbe71pfT5HRDJb1GAVUHWazZ7E07dXQznx_bApyqab8qZcbDfZmLtcCHcx_s_75XcMZZhvBJpgpbJC231vPdGR_16ex9uqCEAZ97tMQy1fFgM_xA4F1HC70waUN7UC6IRplwv-uyjBMc"/>
+<div class="absolute -bottom-10 -right-10 glass p-6 rounded-2xl shadow-xl hidden lg:block animate-bounce duration-[3000ms]">
+<p class="text-xs font-bold uppercase tracking-tighter opacity-50">Caffeine Level</p>
+<div class="flex gap-1 mt-1">
+<span class="w-8 h-1.5 bg-primary rounded-full"></span>
+<span class="w-8 h-1.5 bg-primary rounded-full"></span>
+<span class="w-8 h-1.5 bg-espresso/10 dark:bg-latte/10 rounded-full"></span>
+</div>
+<p class="text-sm font-bold mt-2 italic">Medium Roast</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 bg-white dark:bg-black overflow-hidden" id="about">
+<div class="container mx-auto px-6">
+<div class="text-center mb-20 max-w-3xl mx-auto">
+<h2 class="text-4xl md:text-5xl font-display font-bold mb-6">The Art of the Roast</h2>
+<div class="h-1 w-20 bg-primary mx-auto"></div>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="glass p-10 rounded-3xl group hover:-translate-y-2 transition-all duration-500">
+<span class="material-icons-round text-primary text-5xl mb-6">workspace_premium</span>
+<h3 class="text-2xl font-display font-bold mb-4">Select Beans</h3>
+<p class="text-espresso/60 dark:text-latte/60 leading-relaxed">We source only the finest Arabica and Robusta beans from sustainable farms across the globe.</p>
+</div>
+<div class="glass p-10 rounded-3xl group hover:-translate-y-2 transition-all duration-500 bg-gradient-to-br from-primary/5 to-transparent">
+<span class="material-icons-round text-primary text-5xl mb-6">local_fire_department</span>
+<h3 class="text-2xl font-display font-bold mb-4">Precision Roasting</h3>
+<p class="text-espresso/60 dark:text-latte/60 leading-relaxed">Our signature roasting technique locks in the rich aroma and bold coffee flavor you crave.</p>
+</div>
+<div class="glass p-10 rounded-3xl group hover:-translate-y-2 transition-all duration-500">
+<span class="material-icons-round text-primary text-5xl mb-6">science</span>
+<h3 class="text-2xl font-display font-bold mb-4">Pure Extraction</h3>
+<p class="text-espresso/60 dark:text-latte/60 leading-relaxed">A specialized cold-brew extraction process ensures low acidity and a naturally sweet finish.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 bg-latte/30 dark:bg-espresso/20 relative">
+<div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-16">
+<div class="w-full md:w-1/2">
+<div class="relative rounded-3xl overflow-hidden shadow-2xl">
+<img alt="Creamy milk being poured into coffee" class="w-full aspect-[4/5] object-cover hover:scale-110 transition-transform duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ1fqaQNb83EpEqMqOSOKAdgS_dkf02BD3FFjkFGf5NPOsqw1cZngOXZ96kRCTq2ziHL9iywdktxXovamiT39N0G9BxeW4v2yRmKLYobIFVasrbGBlIpU2gi5cE7aKo32t2GBZoBVd2wsjZOtVXyL94UAoetEPg1XD6-tg3cPwsaJan4T6vjTvo5RYYlnUQHFCCxgwHhUsIFoW6P86Fo9t69wI8CShy_qtWfM4Spl05XZjh7zSOpCbQAQkG0F8CNt5lLnMSKGM4I4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-espresso/80 to-transparent flex items-end p-10">
+<p class="text-white text-3xl font-display italic">"Smooth as silk, bold as espresso."</p>
+</div>
+</div>
+</div>
+<div class="w-full md:w-1/2 space-y-8">
+<h2 class="text-4xl md:text-6xl font-display font-bold">Creamy <br/><span class="text-primary italic">Perfection</span></h2>
+<p class="text-lg text-espresso/70 dark:text-latte/70 leading-relaxed">
+                    It's all about the balance. We pair our robust coffee extract with the freshest milk to create a velvety texture that glides across your palate. No artificial thickness, just pure, creamy indulgence in every sip.
+                </p>
+<ul class="space-y-4">
+<li class="flex items-center gap-4">
+<span class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white">
+<span class="material-icons-round text-sm">done</span>
+</span>
+<span class="font-semibold">Smooth Dairy Blend</span>
+</li>
+<li class="flex items-center gap-4">
+<span class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white">
+<span class="material-icons-round text-sm">done</span>
+</span>
+<span class="font-semibold">Low Sugar, High Flavor</span>
+</li>
+<li class="flex items-center gap-4">
+<span class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white">
+<span class="material-icons-round text-sm">done</span>
+</span>
+<span class="font-semibold">Consistent Quality</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="py-24 relative overflow-hidden" id="experience">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<div class="absolute top-0 left-0 w-96 h-96 bg-blue-300 rounded-full blur-[100px]"></div>
+<div class="absolute bottom-0 right-0 w-96 h-96 bg-primary rounded-full blur-[100px]"></div>
+</div>
+<div class="container mx-auto px-6 text-center">
+<h2 class="text-4xl md:text-5xl font-display font-bold mb-12">Refreshment Reimagined</h2>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="glass p-8 rounded-2xl flex flex-col items-center justify-center space-y-4 border-blue-100/50">
+<span class="material-icons-round text-blue-400 text-4xl">ac_unit</span>
+<p class="font-bold uppercase tracking-widest text-sm">Best Served Ice-Cold</p>
+</div>
+<div class="glass p-8 rounded-2xl flex flex-col items-center justify-center space-y-4 border-blue-100/50">
+<span class="material-icons-round text-blue-400 text-4xl">inventory_2</span>
+<p class="font-bold uppercase tracking-widest text-sm">Recyclable Can</p>
+</div>
+<div class="glass p-8 rounded-2xl flex flex-col items-center justify-center space-y-4 border-blue-100/50">
+<span class="material-icons-round text-blue-400 text-4xl">schedule</span>
+<p class="font-bold uppercase tracking-widest text-sm">Ready Anytime</p>
+</div>
+<div class="glass p-8 rounded-2xl flex flex-col items-center justify-center space-y-4 border-blue-100/50">
+<span class="material-icons-round text-blue-400 text-4xl">sentiment_very_satisfied</span>
+<p class="font-bold uppercase tracking-widest text-sm">Instant Mood Boost</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 bg-espresso text-latte" id="flavors">
+<div class="container mx-auto px-6">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<div class="max-w-xl">
+<h2 class="text-5xl font-display font-bold mb-4 italic">Choose Your Vibe</h2>
+<p class="opacity-70 text-lg">From classic smooth to sweet indulgence, discover the flavor that matches your moment.</p>
+</div>
+<button class="border-b-2 border-primary text-primary font-bold pb-2 hover:opacity-80 transition-all uppercase tracking-widest text-sm">View All Varieties</button>
+</div>
+<div class="grid md:grid-cols-3 gap-10">
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-3xl aspect-[4/5] bg-[#E9DCC9] mb-6">
+<img alt="Original Iced Latte" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB65o9VTqYlYtr8GITK8KPnlXkiDkh6yZYkl0rRXy_BruKAI1N6KKDbsmsP9lch5biAUE-rgN2VLqHgekY35_hnkQNoChTrf95rOf2GABHNcOCHgpAVCkkK8C_tXE7WQ909BbrJ6rO9J26YXeZBq2oWzRPNhECAHOn2DWZ6BoNsbHmJT_uuauucRWLw4eT5QXqZEolInBd502zX-Obe2Wu1I5_m8gYcsZm9uwXI7RIS_ap9g86TsIkUoLX-rLjJPrs6czs3whJd49w"/>
+<div class="absolute top-6 left-6 glass px-4 py-1 rounded-full text-espresso text-xs font-bold uppercase tracking-widest">Signature</div>
+</div>
+<h3 class="text-2xl font-display font-bold">Original Iced Latte</h3>
+<p class="opacity-60 text-sm mt-2">The classic balance of espresso and milk.</p>
+</div>
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-3xl aspect-[4/5] bg-[#D4A373] mb-6">
+<img alt="Caramel Iced Latte" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBonhLzWcqINg2kU7XcQubeWlFu3Y-YO27dtfhzPNogQSI4K9eArefibudTCnIWuTD8-PNnqtQxYCFVIfxCPfVyJogwL8yn8NZYrA4OY6vgmFdwje0EZZ5C_xoi8lOJ0lt2Ll5ykI9rCIfwn3JkoBc2m6vT_KO9ilYX9Fs-ulThLRb0L9ZWM7__H4cFoUwzxzF00FT3Jfd0dRaWVNZNyJscRYxvDSG54kUMd4L-2LSKl1xQeq0iT-V0F7COa8rNsNDguCjUeDSw4Dk"/>
+<div class="absolute top-6 left-6 glass px-4 py-1 rounded-full text-espresso text-xs font-bold uppercase tracking-widest">Sweet</div>
+</div>
+<h3 class="text-2xl font-display font-bold">Velvet Caramel</h3>
+<p class="opacity-60 text-sm mt-2">Swirls of buttery caramel for the sweet tooth.</p>
+</div>
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-3xl aspect-[4/5] bg-[#582F0E] mb-6">
+<img alt="Mocha Iced Latte" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOc9ozad3OH4WHrLEqmLz6xok9Wd0FaaZb_Iw-H_1TOF6tN8I-E8M0g0CKhMf47GGqOn3rIVVMrAiLYkmIECCGsWdRWl_Rawcf6RL3JrpngyECreNKCRuM2jM_zilRVFX1z1EBqSl6neoUl3eGUwDlBeY1MkmGdRnynE7LnMjMq7pCMPOlcuVFwB6Nsizl_cGODmINYTnpFMxR6-X3Xb7Ld04w4iykiBL3kH48hsdN4ZwzldA0-yVNPyfgUSoCBFjUKXLRPrsMs5Q"/>
+<div class="absolute top-6 left-6 glass px-4 py-1 rounded-full text-espresso text-xs font-bold uppercase tracking-widest">Rich</div>
+</div>
+<h3 class="text-2xl font-display font-bold">Deep Mocha</h3>
+<p class="opacity-60 text-sm mt-2">Dark cocoa notes infused into our espresso base.</p>
+</div>
+</div>
+</div>
+</section>
+<footer class="bg-background-light dark:bg-background-dark border-t border-espresso/10 dark:border-latte/10 pt-20 pb-10">
+<div class="container mx-auto px-6">
+<div class="grid md:grid-cols-4 gap-12 mb-20">
+<div class="space-y-6">
+<h2 class="text-3xl font-display font-bold text-primary italic uppercase tracking-tighter">Nescafé.</h2>
+<p class="text-espresso/60 dark:text-latte/60 leading-relaxed">
+                        Redefining the coffee experience through innovation, quality, and a passion for the perfect chill.
+                    </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#"><span class="material-icons-round text-sm">facebook</span></a>
+<a class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#"><span class="material-icons-round text-sm">camera_alt</span></a>
+<a class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#"><span class="material-icons-round text-sm">alternate_email</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-bold uppercase tracking-widest text-sm mb-6">Quick Links</h4>
+<ul class="space-y-4 text-espresso/60 dark:text-latte/60">
+<li><a class="hover:text-primary transition-colors" href="#">Find a Store</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Our Coffee Journey</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Sustainability</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold uppercase tracking-widest text-sm mb-6">Support</h4>
+<ul class="space-y-4 text-espresso/60 dark:text-latte/60">
+<li><a class="hover:text-primary transition-colors" href="#">Contact Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">FAQ</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Shipping Info</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold uppercase tracking-widest text-sm mb-6">Fresh Drops</h4>
+<p class="text-espresso/60 dark:text-latte/60 mb-4 text-sm leading-relaxed">Subscribe for exclusive access to new flavors and offers.</p>
+<form class="flex gap-2">
+<input class="bg-transparent border-b-2 border-espresso/20 dark:border-latte/20 focus:border-primary outline-none py-2 px-1 flex-grow text-sm" placeholder="Email address" type="email"/>
+<button class="text-primary font-bold uppercase tracking-widest text-xs" type="submit">Join</button>
+</form>
+</div>
+</div>
+<div class="pt-10 border-t border-espresso/10 dark:border-latte/10 flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="text-xs text-espresso/40 dark:text-latte/40 uppercase tracking-widest">© 2024 Nescafé Global. All rights reserved.</p>
+<div class="flex gap-8 text-[10px] uppercase tracking-widest font-bold opacity-40">
+<a class="hover:opacity-100" href="#">Privacy Policy</a>
+<a class="hover:opacity-100" href="#">Cookie Settings</a>
+<a class="hover:opacity-100" href="#">Accessibility</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        const observerOptions = {
+            threshold: 0.1
+        };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('section > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+    </script>
+
+</body></html>

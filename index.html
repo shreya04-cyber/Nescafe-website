@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NESCAFÉ - Awaken Your Senses</title>
+    <meta name="description" content="Experience the rich heritage, crafted aroma, and ultimate pleasure of NESCAFÉ coffee through a smooth interactive scroll journey.">
+    
+    <!-- Tailwind CSS with Plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons Round -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#C19A6B", // Sophisticated Gold/Coffee tone
+                        "background-light": "#FDFBF7", // Creamy beige
+                        "background-dark": "#120D0B", // Deep espresso
+                        espresso: "#3D2B1F",
+                        latte: "#E6D5C3",
+                    },
+                    fontFamily: {
+                        display: ["Playfair Display", "serif"],
+                        sans: ["Plus Jakarta Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.75rem",
+                        '2xl': '1.5rem',
+                        '3xl': '2rem',
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .dark .glass {
+            background: rgba(18, 13, 11, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at center, #FDFBF7 0%, #E6D5C3 100%);
+        }
+        .dark .hero-gradient {
+            background: radial-gradient(circle at center, #1E1512 0%, #120D0B 100%);
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating-product {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-background-dark text-latte transition-colors duration-300">
+
+    <!-- Loading Screen -->
+    <div id="loader" class="loader-container">
+        <div class="loader-content">
+            <div class="coffee-cup-wrapper">
+                <div class="coffee-cup">
+                    <div class="steam"></div>
+                </div>
+            </div>
+            <h1 class="loader-title">NESCAFÉ</h1>
+            <p class="loader-subtitle">Awakening your senses...</p>
+            <div class="progress-bar-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+            <div id="progress-text" class="progress-text">0%</div>
+        </div>
+    </div>
+
+    <!-- Main Content (Hidden until loaded) -->
+    <div id="app" class="app-container hidden">
+        <!-- Premium Navigation Header -->
+        <header class="header">
+            <div class="logo">NESCAFÉ</div>
+            <nav class="nav-links">
+                <a href="#roast">Roast</a>
+                <a href="#aroma">Aroma</a>
+                <a href="#craft">Craft</a>
+                <a href="#essence">Essence</a>
+                <a href="#about">Story</a>
+                <a href="#experience">Experience</a>
+            </nav>
+        </header>
+
+        <!-- Dynamic Indicator -->
+        <div class="scroll-indicator">
+            <span class="scroll-text">Scroll to Brew</span>
+            <div class="mouse-icon">
+                <div class="wheel"></div>
+            </div>
+        </div>
+
+        <!-- Sticky Canvas Container -->
+        <div class="canvas-wrapper">
+            <canvas id="scroll-canvas"></canvas>
+            <div class="canvas-overlay"></div>
+        </div>
+
+        <!-- Scrollable Content Sections -->
+        <main class="scroll-container">
+            <!-- Scroll Animation Sections (Overlayed on fixed canvas) -->
+            <section id="roast" class="scroll-section active relative" data-index="0">
+                <div class="glass-card left z-10">
+                    <span class="section-tag">The Selection</span>
+                    <h2>Premium Coffee Beans</h2>
+                    <p>Every journey begins with the bean. We carefully select the finest Arabica and Robusta beans, ensuring a solid foundation for the ultimate coffee cup.</p>
+                </div>
+                <!-- Brand Title on the Right -->
+                <div class="absolute right-[8%] top-1/2 -translate-y-1/2 text-right hidden md:block z-10 select-none pointer-events-none">
+                    <h1 class="text-6xl lg:text-8xl font-display font-bold leading-tight tracking-tight uppercase">
+                        NESCAFÉ <br/>
+                        <span class="italic text-primary">COLD LATTE</span>
+                    </h1>
+                </div>
+            </section>
+
+            <section id="aroma" class="scroll-section" data-index="1">
+                <div class="glass-card right">
+                    <span class="section-tag">The Roast</span>
+                    <h2>Roasting with Precision</h2>
+                    <p>Our beans are roasted to perfection at tailored temperatures, releasing the rich, signature aroma that fills your kitchen and stirs your soul.</p>
+                </div>
+            </section>
+
+            <section id="craft" class="scroll-section" data-index="2">
+                <div class="glass-card left">
+                    <span class="section-tag">The Extraction</span>
+                    <h2>Rich Coffee Essence</h2>
+                    <p>A pure, carefully monitored extraction process captures the deep complexity, golden crema, and intense flavor profiles of the roasted beans.</p>
+                </div>
+            </section>
+
+            <section id="essence" class="scroll-section" data-index="3">
+                <div class="glass-card center">
+                    <span class="section-tag">The Experience</span>
+                    <h2>Your Perfect Moment</h2>
+                    <p>From the first warm aroma to the last rich sip, NESCAFÉ transforms your daily coffee break into an exquisite, uplifting ritual.</p>
+                    <button class="cta-btn">Explore Our Blends</button>
+                </div>
+            </section>
+
+            <!-- Standard Marketing Sections (Solid backgrounds to cover canvas) -->
+            <section class="py-24 bg-white dark:bg-black overflow-hidden relative z-10" id="about">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-20 max-w-3xl mx-auto">
+                        <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">The Art of the Roast</h2>
+                        <div class="h-1 w-20 bg-primary mx-auto"></div>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="glass p-10 rounded-3xl group hover:-translate-y-2 transition-all duration-500">
+                            <span class="material-icons-round text-primary text-5xl mb-6">workspace_premium</span>
+                            <h3 class="text-2xl font-display font-bold mb-4">Select Beans</h3>
+                            <p class="text-espresso/60 dark:text-latte/60 leading-relaxed">We source only the finest Arabica and Robusta beans from sustainable farms across the globe.</p>
+                        </div>
+                        <div class="glass p-10 rounded-3xl group hover:-translate-y-2 transition-all duration-500 bg-gradient-to-br from-primary/5 to-transparent">
+                            <span class="material-icons-round text-primary text-5xl mb-6">local_fire_department</span>
+                            <h3 class="text-2xl font-display font-bold mb-4">Precision Roasting</h3>
+                            <p class="text-espresso/60 dark:text-latte/60 leading-relaxed">Our signature roasting technique locks in the rich aroma and bold coffee flavor you crave.</p>
+                        </div>
+                        <div class="glass p-10 rounded-3xl group hover:-translate-y-2 transition-all duration-500">
+                            <span class="material-icons-round text-primary text-5xl mb-6">science</span>
+                            <h3 class="text-2xl font-display font-bold mb-4">Pure Extraction</h3>
+                            <p class="text-espresso/60 dark:text-latte/60 leading-relaxed">A specialized cold-brew extraction process ensures low acidity and a naturally sweet finish.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-24 bg-background-light dark:bg-background-dark relative z-10 border-t border-espresso/5 dark:border-latte/5">
+                <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-16">
+                    <div class="w-full md:w-1/2">
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                            <img alt="Creamy milk being poured into coffee" class="w-full aspect-[4/5] object-cover hover:scale-110 transition-transform duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ1fqaQNb83EpEqMqOSOKAdgS_dkf02BD3FFjkFGf5NPOsqw1cZngOXZ96kRCTq2ziHL9iywdktxXovamiT39N0G9BxeW4v2yRmKLYobIFVasrbGBlIpU2gi5cE7aKo32t2GBZoBVd2wsjZOtVXyL94UAoetEPg1XD6-tg3cPwsaJan4T6vjTvo5RYYlnUQHFCCxgwHhUsIFoW6P86Fo9t69wI8CShy_qtWfM4Spl05XZjh7zSOpCbQAQkG0F8CNt5lLnMSKGM4I4"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 to-transparent flex items-end p-10">
+                                <p class="text-white text-3xl font-display italic">"Smooth as silk, bold as espresso."</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 space-y-8">
+                        <h2 class="text-4xl md:text-6xl font-display font-bold">Creamy <br/><span class="text-primary italic">Perfection</span></h2>
+                        <p class="text-lg text-espresso/70 dark:text-latte/70 leading-relaxed">
+                            It's all about the balance. We pair our robust coffee extract with the freshest milk to create a velvety texture that glides across your palate. No artificial thickness, just pure, creamy indulgence in every sip.
+                        </p>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-4">
+                                <span class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white">
+                                    <span class="material-icons-round text-sm">done</span>
+                                </span>
+                                <span class="font-semibold">Smooth Dairy Blend</span>
+                            </li>
+                            <li class="flex items-center gap-4">
+                                <span class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white">
+                                    <span class="material-icons-round text-sm">done</span>
+                                </span>
+                                <span class="font-semibold">Low Sugar, High Flavor</span>
+                            </li>
+                            <li class="flex items-center gap-4">
+                                <span class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white">
+                                    <span class="material-icons-round text-sm">done</span>
+                                </span>
+                                <span class="font-semibold">Consistent Quality</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-24 bg-white dark:bg-black relative z-10 overflow-hidden" id="experience">
+                <div class="absolute inset-0 opacity-10 pointer-events-none">
+                    <div class="absolute top-0 left-0 w-96 h-96 bg-blue-300 rounded-full blur-[100px]"></div>
+                    <div class="absolute bottom-0 right-0 w-96 h-96 bg-primary rounded-full blur-[100px]"></div>
+                </div>
+                <div class="container mx-auto px-6 text-center">
+                    <h2 class="text-4xl md:text-5xl font-display font-bold mb-12">Refreshment Reimagined</h2>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="glass p-8 rounded-2xl flex flex-col items-center justify-center space-y-4 border-blue-100/50">
+                            <span class="material-icons-round text-blue-400 text-4xl">ac_unit</span>
+                            <p class="font-bold uppercase tracking-widest text-sm">Best Served Ice-Cold</p>
+                        </div>
+                        <div class="glass p-8 rounded-2xl flex flex-col items-center justify-center space-y-4 border-blue-100/50">
+                            <span class="material-icons-round text-blue-400 text-4xl">inventory_2</span>
+                            <p class="font-bold uppercase tracking-widest text-sm">Recyclable Can</p>
+                        </div>
+                        <div class="glass p-8 rounded-2xl flex flex-col items-center justify-center space-y-4 border-blue-100/50">
+                            <span class="material-icons-round text-blue-400 text-4xl">schedule</span>
+                            <p class="font-bold uppercase tracking-widest text-sm">Ready Anytime</p>
+                        </div>
+                        <div class="glass p-8 rounded-2xl flex flex-col items-center justify-center space-y-4 border-blue-100/50">
+                            <span class="material-icons-round text-blue-400 text-4xl">sentiment_very_satisfied</span>
+                            <p class="font-bold uppercase tracking-widest text-sm">Instant Mood Boost</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <footer class="bg-background-light dark:bg-background-dark border-t border-espresso/10 dark:border-latte/10 pt-20 pb-10 relative z-10">
+                <div class="container mx-auto px-6">
+                    <div class="grid md:grid-cols-4 gap-12 mb-20">
+                        <div class="space-y-6">
+                            <h2 class="text-3xl font-display font-bold text-primary italic uppercase tracking-tighter">Nescafé.</h2>
+                            <p class="text-espresso/60 dark:text-latte/60 leading-relaxed">
+                                Redefining the coffee experience through innovation, quality, and a passion for the perfect chill.
+                            </p>
+                            <div class="flex gap-4">
+                                <a class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#"><span class="material-icons-round text-sm">facebook</span></a>
+                                <a class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#"><span class="material-icons-round text-sm">camera_alt</span></a>
+                                <a class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#"><span class="material-icons-round text-sm">alternate_email</span></a>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold uppercase tracking-widest text-sm mb-6">Quick Links</h4>
+                            <ul class="space-y-4 text-espresso/60 dark:text-latte/60">
+                                <li><a class="hover:text-primary transition-colors" href="#">Find a Store</a></li>
+                                <li><a class="hover:text-primary transition-colors" href="#">Our Coffee Journey</a></li>
+                                <li><a class="hover:text-primary transition-colors" href="#">Sustainability</a></li>
+                                <li><a class="hover:text-primary transition-colors" href="#">Careers</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold uppercase tracking-widest text-sm mb-6">Support</h4>
+                            <ul class="space-y-4 text-espresso/60 dark:text-latte/60">
+                                <li><a class="hover:text-primary transition-colors" href="#">Contact Us</a></li>
+                                <li><a class="hover:text-primary transition-colors" href="#">FAQ</a></li>
+                                <li><a class="hover:text-primary transition-colors" href="#">Shipping Info</a></li>
+                                <li><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold uppercase tracking-widest text-sm mb-6">Fresh Drops</h4>
+                            <p class="text-espresso/60 dark:text-latte/60 mb-4 text-sm leading-relaxed">Subscribe for exclusive access to new flavors and offers.</p>
+                            <form class="flex gap-2">
+                                <input class="bg-transparent border-b-2 border-espresso/20 dark:border-latte/20 focus:border-primary outline-none py-2 px-1 flex-grow text-sm" placeholder="Email address" type="email"/>
+                                <button class="text-primary font-bold uppercase tracking-widest text-xs" type="submit">Join</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="pt-10 border-t border-espresso/10 dark:border-latte/10 flex flex-col md:flex-row justify-between items-center gap-6">
+                        <p class="text-xs text-espresso/40 dark:text-latte/40 uppercase tracking-widest">© 2024 Nescafé Global. All rights reserved.</p>
+                        <div class="flex gap-8 text-[10px] uppercase tracking-widest font-bold opacity-40">
+                            <a class="hover:opacity-100" href="#">Privacy Policy</a>
+                            <a class="hover:opacity-100" href="#">Cookie Settings</a>
+                            <a class="hover:opacity-100" href="#">Accessibility</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Inline Animation Trigger Script for Tailwind Sections -->
+    <script>
+        const observerOptions = {
+            threshold: 0.1
+        };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('main.scroll-container > section:not(.scroll-section) > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
